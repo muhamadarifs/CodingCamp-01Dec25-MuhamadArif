@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Profile</title>
+    <!-- css  -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo"></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#profile">Our Profile</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#contact-page">Message Us</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </nav>
+    </header>
+ 
+    <main>
+        <section id="home">
+            <h1 id="welcome-speech">Welcome to Our Website.</h1>
+            <p class="our-info">
+                Hi, I'm Muhamad Arif Solikin, a junior web developer passionate about creating beautiful and functional websites. Explore my work below!
+            </p>
+        </section>
+
+        <hr class="subtle">
+
+        <section id="profile">
+            <img src="images/me.jpg" alt="About Me Image">
+            <div class="text">
+                <h2 class="our-profile">Our Profile</h2>
+                <p class="info"> I am a recent Information Technology graduate with a background in website development, front-end development, and back-end development.
+                    My academic journey, enriched by hands-on experience in website development projects during internships at companies, has allowed me to 
+                    build websites using HTML, CSS, and JavaScript for the front-end, PHP with the Laravel framework for the back-end, and MySQL as the database.
+                    This has honed my skills and creativity to create more beautiful and functional websites.
+                    I enjoy building responsive and user-friendly interfaces.</p>
+                <p class="skill">Skills: HTML5, CSS3, JavaScript, PHP, Laravel, MySQL.</p>
+            </div>
+        </section>
+
+        <hr class="subtle">
+
+        <section id="portfolio">
+            <h2 class="portfolio">Portfolio</h2>
+            <p>Here are some of my recent projects:</p>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <img src="images/HRIS.jpg" alt="Project 1">
+                    <h3>Human Resources Website</h3>
+                </div>
+                <div class="portfolio-item">
+                    <img src="images/VLAB.jpg" alt="Project 2">
+                    <h3>Virtual LAB Website</h3>
+                </div>
+                <div class="portfolio-item">
+                    <img src="images/Tracer Study.jpg" alt="Project 3">
+                    <h3>Tracer Study Website</h3>
+                </div>
+                <!-- <div class="portfolio-item">
+                    <img src="#" alt="Project 4">
+                    <h3>Blog Platform</h3>
+                </div> -->
+            </div>
+        </section>
+
+        <hr class="subtle">
+
+        <section id="contact-page">
+            <h2>Message Us</h2>
+            <form id="contactForm">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+
+                <button type="submit">Send Message</button>
+            </form>
+            <!-- Submission result will appear here -->
+            <div id="submission-result" class="submission-result" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <!-- Custom prompt modal -->
+    <div id="custom-prompt" class="custom-prompt" aria-hidden="true">
+        <div class="custom-prompt__backdrop"></div>
+        <div class="custom-prompt__dialog" role="dialog" aria-modal="true" aria-labelledby="custom-prompt-title">
+            <h2 id="custom-prompt-title">Welcome!</h2>
+            <p>Please enter your name:</p>
+            <input id="custom-prompt-input" type="text" placeholder="Your name" aria-label="Your name">
+            <div class="custom-prompt__actions">
+                <button id="custom-prompt-submit" class="btn btn-primary">Submit</button>
+                <button id="custom-prompt-cancel" class="btn btn-secondary">Skip</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom alert modal for important messages -->
+    <div id="custom-alert" class="custom-alert" aria-hidden="true">
+        <div class="custom-alert__backdrop"></div>
+        <div class="custom-alert__dialog" role="dialog" aria-modal="true" aria-labelledby="custom-alert-title">
+            <h3 id="custom-alert-title" class="custom-alert__title">Notice</h3>
+            <div id="custom-alert-body" class="custom-alert__body">Message goes here</div>
+            <div class="custom-alert__actions">
+                <button id="custom-alert-ok" class="btn btn-primary">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Muhamad Arif Solikin. All rights reserved.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Toggle menu untuk mobile
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            const hamburger = document.querySelector('.hamburger');
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        }
+
+        // Smooth scroll untuk anchor links — offset oleh header fixed
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                const target = document.querySelector(href);
+                if (!target) return;
+                e.preventDefault();
+
+                // hitung offset dari header fixed
+                const header = document.querySelector('header');
+                const headerHeight = header ? header.getBoundingClientRect().height : 0;
+
+                // posisi tujuan relatif terhadap dokumen, dikurangi header height
+                const targetY = target.getBoundingClientRect().top + window.pageYOffset - headerHeight - 8; // 8px gap
+
+                window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+
+                // Tutup menu mobile setelah klik
+                const navLinks = document.querySelector('.nav-links');
+                const hamburger = document.querySelector('.hamburger');
+                if (navLinks) navLinks.classList.remove('active');
+                if (hamburger) hamburger.classList.remove('active');
+            });
+        });
+
+        // Validasi form sederhana
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            const resultEl = document.getElementById('submission-result');
+            
+            if (name && email && message) {
+                // show styled modal alert instead of native alert
+                showModal('Thank you, ' + name + '! Your message has been sent. We will get back to you soon.', 'Message sent');
+
+                // Display submitted values in the page
+                const time = new Date().toLocaleString();
+                resultEl.innerHTML = `
+                    <div class="result-card">
+                        <h3>Message sent</h3>
+                        <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+                        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+                        <p><strong>Message:</strong></p>
+                        <div class="result-message">${escapeHtml(message).replace(/\n/g, '<br>')}</div>
+                        <p class="result-time">Sent: ${time}</p>
+                    </div>
+                `;
+
+                // clear the form
+                this.reset();
+            } else {
+                showModal('Please fill in all fields.', 'Incomplete form');
+            }
+        });
+
+        // Simple HTML escape to avoid injecting markup
+        function escapeHtml(str){
+            if(!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // Show a centered modal for important alerts
+        function showModal(message, title = 'Notice'){
+            const modal = document.getElementById('custom-alert');
+            const body = document.getElementById('custom-alert-body');
+            const titleEl = document.getElementById('custom-alert-title');
+            const ok = document.getElementById('custom-alert-ok');
+            if(!modal || !body || !ok) return;
+
+            titleEl.textContent = title;
+            body.innerHTML = escapeHtml(message).replace(/\n/g, '<br>');
+
+            function close(){
+                modal.classList.remove('open');
+                modal.setAttribute('aria-hidden','true');
+                ok.removeEventListener('click', onOk);
+                modal.removeEventListener('keydown', onKey);
+            }
+
+            function onOk(){ close(); }
+            function onKey(e){ if(e.key === 'Escape') close(); if(e.key === 'Enter') close(); }
+
+            ok.addEventListener('click', onOk);
+            modal.addEventListener('keydown', onKey);
+
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden','false');
+            // focus the OK button for keyboard users
+            setTimeout(()=> ok.focus(), 100);
+        }
+    </script>
+</body>
+</html>
